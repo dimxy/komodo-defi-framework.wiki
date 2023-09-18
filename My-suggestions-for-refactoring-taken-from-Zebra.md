@@ -1,0 +1,19 @@
+Here is my suggestions for refactoring of a few issues in Komodo DeFi borrowed from Zebra project
+
+### Create Amount type instead of several used types
+In Komodo DeFi several types are used for representing amounts: MmNumber, BigDecimal, f64, u64, BigRational.
+In comparison, in Zebra only one Amount type is used which internally stores the value as i64. For the Amount type standard Ops are defined including checked and overflowing ops.
+I can see ADEX's MmNumber is similar to Zebra's Amount in that both types have Ops defined.
+Suggestion: I think we could use Amount-like type for all cases where value is needed.
+In addition, Zebra's Amount has several constraints which make amounts negative or non-negative and also allow to check the max amount. The max amount probably is not needed for the ADEX as as I can see we do not have this param.
+
+### Reversed hash representation for UTXO coins
+While in original bitcoin-like daemons hashes are printed and parsed from strings in reversed mode (MSB) ADEX does not do this. This looks unusual and a bit uncomfortable as we cannot take a hash directly from daemon's log and send it to ADEX. Also, as I noticed a used Electrum API uses hashes in the 'correct' MSB mode so ADEX needs to reverse them.
+Suggestion: use MSB mode when hash is parsed from string or converted to string, like daemons do
+As this is relevant only to UTXO coins (Eth coins use unreversed LSB representation) make a separate hash-type for UTXO coins
+
+### Use macro for error conversion
+Zebra uses 'thiserror' crate which allows to use macros to auto-implement nested error conversions, like:
+```
+```
+Could we use it too?
