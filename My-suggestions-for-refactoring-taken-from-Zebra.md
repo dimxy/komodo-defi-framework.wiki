@@ -13,7 +13,25 @@ Suggestion: use MSB mode when hash is parsed from string or converted to string,
 As this is relevant only to UTXO coins (Eth coins use unreversed LSB representation) make a separate hash-type for UTXO coins
 
 ### Use macro for error conversion
-Zebra uses 'thiserror' crate which allows to use macros to auto-implement nested error conversions, like:
+Zebra uses 'thiserror' crate which allows to use macros to auto-implement conversions from nested errors, like:
 ```
+use thiserror::Error;
+
+#[derive(Error, Debug)]
+enum ErrorNested {
+    #[error("error nested type 1")]
+    ErrorNested1(i32),
+    #[error("error nested type 2")]
+    ErrorNested2(String),
+}
+
+#[derive(Error, Debug)]
+enum ErrorExt {
+    #[error("Error in lower code occurred")]
+    ErrLowerCode(#[from] ErrorNested)
+}
 ```
-Could we use it too?
+Could we use it too? Of course, errors should conform to some limitations and be defined with thiserror macro (for non-typical errors we can always use a custom impl). 
+This reduce amount of boilerplate code while allows to use error types hierarchy for better management of erroneous conditions  
+
+### Use tower
