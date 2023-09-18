@@ -36,5 +36,5 @@ This reduce amount of boilerplate code while allows to use error types hierarchy
 
 ### Use tower lib for underlying service management
 Zebra uses tower lib which allows to manage services it use: add timeouts and retries, manage backpressure and buffering, organise services in pools and do balancing, async exchange data via channels. F.e. a zebra node communicates with multiply peers, downloads block headers and transactions from peers, performs non-contextual block validation in threads and sends blocks to a queue for contextual validation.<br>
-I guess we could use the tower lib to connect to services like electrum and balance over connections.
+I guess we could use the tower lib to connect to the electrum service and balance over connections and do retries and reconnects.
 
