@@ -1,5 +1,6 @@
 ### Examples for sign_raw_transaction MM2 RPC
 
+**Example for UTXO Coin**<br>
 Enable UTXO coin:
 ```
 curl --url "http://127.0.0.1:7783" --data '{
@@ -37,5 +38,39 @@ curl --url "http://127.0.0.1:7783" --data '{
          }]
       }
    }
+}'
+```
+
+**Example for ETH Coin**<br>
+
+Enable ETH coin:
+```
+curl --url "http://127.0.0.1:7783" --data '{
+        "userpass": "Ent3r_Un1Qu3_Pa$$w0rd",
+	"coin": "ETH",
+	"method": "electrum",
+	"urls": [ "http://195.201.137.5:8545" ],
+	"mm2":1,
+	"swap_contract_address": "0x83965c539899cc0f918552e5a26915de40ee8852"
+	
+}'
+```
+
+Call sign_raw_transaction for ETH coin:<br>
+```
+curl --url "http://127.0.0.1:7783" --data '{ 
+  "userpass": "some_password",
+  "mmrpc":"2.0",
+  "id": 0,
+  "method": "sign_raw_transaction",
+  "params": {
+     "coin": "ETH",
+     "type": "ETH",
+     "tx": {
+        "to": "0x7Bc1bBDD6A0a722fC9bffC49c921B685ECB84b94",
+        "value": "0x1000",
+        "gas_limit": "21000"
+     }
+  }
 }'
 ```
