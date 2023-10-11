@@ -24,3 +24,11 @@ Reveals the private key corresponding to 'address'.
 Then the importprivkey can be used with this output
 Note: This command is only compatible with legacy wallets.
 ```
+
+### To run bitcoin testnet node isolated
+Stop bitcoind and delete peer files:<br>
+~/.bitcoin/testnet3/peers.dat<br> 
+~/.bitcoin/testnet3/anchors.dat<br> 
+Run command: `./bitcoind -testnet -port=7777 -dnsseed=0`<br>
+To clear mempool stop bitcoind and delete  ~/.bitcoin/testnet3/mempool.dat<br> 
+
