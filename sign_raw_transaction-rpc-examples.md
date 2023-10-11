@@ -1,6 +1,7 @@
 ### Examples for sign_raw_transaction MM2 RPC
 
 **Example for UTXO Coin**<br>
+
 Enable UTXO coin:
 ```
 curl --url "http://127.0.0.1:7783" --data '{
@@ -40,13 +41,12 @@ curl --url "http://127.0.0.1:7783" --data '{
    }
 }'
 ```
-
 **Example for ETH Coin**<br>
 
 Enable ETH coin:
 ```
 curl --url "http://127.0.0.1:7783" --data '{
-        "userpass": "Ent3r_Un1Qu3_Pa$$w0rd",
+        "userpass": "some_password",
 	"coin": "ETH",
 	"method": "electrum",
 	"urls": [ "http://195.201.137.5:8545" ],
