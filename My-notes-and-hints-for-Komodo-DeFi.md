@@ -12,8 +12,8 @@ Note that I tried only legacy emulator
 * Before run a komodo-defi test for emulator stop Trezor Suite. Also be aware emulator may hang and needs to restart.
 
 <br>
-BTW there is trezor-user-env project which provides web interface to start all emulators version. It requres Xquartz lib
-But trezor-user-env is basically not needed, you can run emulator without it
+BTW there is trezor-user-env project which provides a web interface to start all emulators version. It requires Xquartz lib installed.
+But trezor-user-env is basically not needed, you can run emulator without it just from cmd line
 
 ### How to dump privkey from bitcoin for tests
 Note dumpprivkey is supported only for legacy wallets:<br>
