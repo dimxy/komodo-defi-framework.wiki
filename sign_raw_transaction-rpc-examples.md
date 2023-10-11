@@ -1,5 +1,3 @@
-### Examples for sign_raw_transaction MM2 RPC
-
 **Example for UTXO Coin**<br>
 
 Enable UTXO coin:
