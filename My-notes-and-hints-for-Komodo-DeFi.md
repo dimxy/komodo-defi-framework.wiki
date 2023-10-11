@@ -13,7 +13,10 @@ Note that I tried only legacy emulator
 
 <br>
 BTW there is trezor-user-env project which provides a web interface to start all emulators version. It requires Xquartz lib installed.
-But trezor-user-env is basically not needed, you can run emulator without it just from cmd line
+But trezor-user-env is basically not needed, you can run emulator without it just from cmd line.<br><br>
+
+Yet another concise instruction to build and use Trezor Emulator:<br>
+[https://github.com/MetaMask/metamask-extension/blob/develop/docs/trezor-emulator.md](https://github.com/MetaMask/metamask-extension/blob/develop/docs/trezor-emulator.md)
 
 ### How to dump privkey from bitcoin for tests
 Note dumpprivkey is supported only for legacy wallets:<br>
