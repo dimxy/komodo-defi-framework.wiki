@@ -4,7 +4,8 @@ Note that I tried only legacy emulator
 * Install and always work from Poetry shell to build emulator
 * the executable is `trezor-firmware/legacy/firmware/trezor.elf` (no params)
 * Note that Emulator requires window GUI (can't run on VPC)
-* to configure Emulator - create a wallet you need to use Trezor Suite (web or GUI). Trezor Suite needs bridge which can be downloaded from trezor.io. I ran bridge as `./trezord  -e 21324`
+* to configure Emulator - create a wallet you need to use Trezor Suite (web or GUI). Trezor Suite needs bridge which can be downloaded from trezor.io. I ran bridge as `./trezord  -e 21324`. Note that you need to run trezord before Trezor Suite (if it is desktop version) as it loads its own version which cannot connect to legacy trezor for some reason (wrong -e default param possibly)
+* When started Trezor Suite wait for some time to let it find the trezor emulator.
 * Note that rebuilding emulator overrides emulator flash file emulator.img (with your wallet), so copy it before rebuilding 
 * When configure the wallet do not set PIN (not supported in adex)
 * Do wallet backup when configure to recover the wallet if emulator.img lost - emulator will show on its screen wallet words - write them down
@@ -12,3 +13,14 @@ Note that I tried only legacy emulator
 <br>
 BTW there is trezor-user-env project which provides web interface to start all emulators version. It requres Xquartz lib
 But trezor-user-env is basically not needed, you can run emulator without it
+
+### How to dump privkey from bitcoin for tests
+Note dumpprivkey is supported only for legacy wallets:<br>
+```
+./bitcoin-cli -testnet help dumpprivkey 
+dumpprivkey "address"
+
+Reveals the private key corresponding to 'address'.
+Then the importprivkey can be used with this output
+Note: This command is only compatible with legacy wallets.
+```
