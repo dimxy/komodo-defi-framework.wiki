@@ -36,3 +36,14 @@ Stop bitcoind and delete peer files:<br>
 Run command: `./bitcoind -testnet -port=7777 -dnsseed=0`<br>
 To clear mempool stop bitcoind and delete  ~/.bitcoin/testnet3/mempool.dat<br> 
 
+### Which coin config fields are responsible for Segwit
+We have segwit and non-segwit utxo coins' configurations in the 'coins' configuration file. F.e. we have BTC and BTC-segwit coin configs for the same blockchain BTC. For users BTC or BTC-segwit means that their address in the wallet is either standard ('1...') or native segwit ('bc1..'). For that this coins param is responsible `"address_format": {"format": "segwit"}`: when a coin is activated the address format in its activation param is checked against the address_format in the coin config, so it would not allow to activate a segwit coin with non-segwit address format.<br>
+
+There is another param in the coin config "segwit" param which actually tells to the code that the segwit feature is enabled on this network. So if "segwit" is set to false for some coin then the API code won't allow to send value to segwit addresses for that coin.<br>
+
+If the HD wallet API feature is used then derivation_path should be set in the coins config which is used to generate user addresses based on BIP32 schema. For non-segwit utxo coins BIP44 note is used to for derivation_path which should have `"m/44'"` as the purpose field in it. For segwit coins BIP84 is used and derivation_path starts with `"m/84'"`. That means that for segwit coins we must ensure the correct 84 purpose field in the config, otherwise accounts will be created differently from other apps, including trezor firmware, which is not good.<br>
+I created an issue that would prevent from mistakes when derivation_path in coins file is set incorrectly to m/44' for segwit coins: https://github.com/KomodoPlatform/komodo-defi-framework/issues/1995
+ 
+
+
+
