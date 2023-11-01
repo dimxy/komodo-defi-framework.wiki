@@ -43,6 +43,14 @@ There is another param in the coin config "segwit" param which actually tells to
 
 If the HD wallet API feature is used then derivation_path should be set in the coins config which is used to generate user addresses based on BIP32 schema. For non-segwit utxo coins BIP44 note is used to for derivation_path which should have `"m/44'"` as the purpose field in it. For segwit coins BIP84 is used and derivation_path starts with `"m/84'"`. That means that for segwit coins we must ensure the correct 84 purpose field in the config, otherwise accounts will be created differently from other apps, including trezor firmware, which is not good.<br>
 I created an issue that would prevent from mistakes when derivation_path in coins file is set incorrectly to m/44' for segwit coins: https://github.com/KomodoPlatform/komodo-defi-framework/issues/1995
+
+### How API key policy is created:
+There are 2 path for coin initialisation in Komodo DeFi API: legacy and new (using the standalone coin as an example).<br>
+However in both cases crypto_ctx in MmCtx is initialised at startup in lp_init:<br>
+if "passphrase" is set in ctx.conf then MmCtx is initialised depending on "enable_hd" ctx.conf param, either as KeyPairPolicy::Iguana or GlobalHDAccount (see CryptoCtx::init_with_global_hd_account and CryptoCtx::init_with_iguana_passphrase fn). So MmCtx::crypto_ctx is always initialise with a keypair (Note Trezor policy cannot be initialised at startup).<br><br>
+In the legacy case each coin can be initialised and added by the legacy call "enable" or "electrum". In this case we still cannot add Trezor policy as the legacy case does not allow user interaction. In legacy case lp_coininit fn is called which gets PrivKeyBuildPolicy enum from MmCtx (note: no Trezor build policy there) and calls utxo_standard_coin_with_policy fn to build the coin.<br>
+Note that priv_key_policy field of PrivKeyActivationPolicy type in the UtxoActivationParams is ignored here<br><br>   
+In the new case init_standalone_coin fn from init_utxo_standard_activation.rs is called which gets PrivKeyBuildPolicy enum from priv_key_policy field of PrivKeyActivationPolicy type in the UtxoActivationParams and now it can be Trezor build policy
  
 
 
