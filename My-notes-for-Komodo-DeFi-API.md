@@ -45,13 +45,11 @@ If the HD wallet API feature is used then derivation_path should be set in the c
 I created an issue that would prevent from mistakes when derivation_path in coins file is set incorrectly to m/44' for segwit coins: https://github.com/KomodoPlatform/komodo-defi-framework/issues/1995
 
 ### How API key policy is created:
-There are 2 path for coin initialisation in Komodo DeFi API: legacy and new (using the standalone coin as an example).<br>
-However in both cases crypto_ctx in MmCtx is initialised at startup in lp_init:<br>
-if "passphrase" is set in ctx.conf then MmCtx is initialised depending on "enable_hd" ctx.conf param, either as KeyPairPolicy::Iguana or GlobalHDAccount (see CryptoCtx::init_with_global_hd_account and CryptoCtx::init_with_iguana_passphrase fn). So MmCtx::crypto_ctx is always initialise with a keypair (Note Trezor policy cannot be initialised at startup).<br><br>
-In the legacy case each coin can be initialised and added by the legacy call "enable" or "electrum". In this case we still cannot add Trezor policy as the legacy case does not allow user interaction. In legacy case lp_coininit fn is called which gets PrivKeyBuildPolicy enum from MmCtx (note: no Trezor build policy there) and calls utxo_standard_coin_with_policy fn to build the coin.<br>
-Note that priv_key_policy field of PrivKeyActivationPolicy type in the UtxoActivationParams is ignored here<br><br>   
-In the new case init_standalone_coin fn from init_utxo_standard_activation.rs is called which gets PrivKeyBuildPolicy enum from priv_key_policy field of PrivKeyActivationPolicy type in the UtxoActivationParams and now it can be Trezor build policy
+There are 2 paths for coin initialisation in Komodo DeFi API: legacy and new. We will use the standalone coin as an example of both paths:<br><br>
+In both cases crypto_ctx in MmCtx is initialised at startup in lp_init fn. if "passphrase" is set in ctx.conf then MmCtx is initialised depending on "enable_hd" ctx.conf param, either as KeyPairPolicy::Iguana or GlobalHDAccount (see CryptoCtx::init_with_global_hd_account and CryptoCtx::init_with_iguana_passphrase fn). So MmCtx::crypto_ctx is always initialise with a keypair (Note Trezor policy cannot be initialised at startup).<br>
+In the legacy case each coin can be initialised and added by the legacy call "enable" or "electrum". In this case we still cannot add Trezor policy as the legacy case does not allow user interaction. In legacy case lp_coininit fn is called which gets PrivKeyBuildPolicy enum from MmCtx (note: no Trezor build policy there) and calls utxo_standard_coin_with_policy fn to build the coin with UtxoArcBuilder::new().build() object. Note that priv_key_policy field of PrivKeyActivationPolicy type in the UtxoActivationParams is ignored here<br>  
+In the new case init_standalone_coin fn from init_utxo_standard_activation.rs is called which gets PrivKeyBuildPolicy enum from priv_key_policy field of PrivKeyActivationPolicy type in the UtxoActivationParams and now it can be Trezor build policy.
+Then the same UtxoArcBuilder::new().build() object is used here too.
  
-
 
 
