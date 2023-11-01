@@ -9,7 +9,7 @@ Note that I tried only legacy emulator
 * Note that rebuilding emulator overrides emulator flash file emulator.img (with your wallet), so copy it before rebuilding 
 * When configure the wallet do not set PIN (not supported in adex)
 * Do wallet backup when configure to recover the wallet if emulator.img lost - emulator will show on its screen wallet words - write them down
-* Before run a komodo-defi test for emulator do stop Trezor Suite. Also be aware emulator may hang sometimes and needs to restart.
+* Before running a komodo-defi test for emulator, stop the Trezor Suite. Also be aware emulator may hang sometimes and needs to be restarted.
 
 <br>
 BTW there is trezor-user-env project which provides a web interface to start all emulators version. It requires Xquartz lib installed.
