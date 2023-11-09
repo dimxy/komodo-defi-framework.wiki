@@ -44,8 +44,8 @@ There is another param in the coin config "segwit" param which actually tells to
 If the HD wallet API feature is used then derivation_path should be set in the coins config which is used to generate user addresses based on BIP32 schema. For non-segwit utxo coins BIP44 note is used to for derivation_path which should have `"m/44'"` as the purpose field in it. For segwit coins BIP84 is used and derivation_path starts with `"m/84'"`. That means that for segwit coins we must ensure the correct 84 purpose field in the config, otherwise accounts will be created differently from other apps, including trezor firmware, which is not good.<br>
 I created an issue that would prevent from mistakes when derivation_path in coins file is set incorrectly to m/44' for segwit coins: https://github.com/KomodoPlatform/komodo-defi-framework/issues/1995
 
-### How API key policy is created:
-There are 2 options for coin initialisation in Komodo DeFi API: legacy and new. We will use the standalone coin as an example of both paths:<br>
+### How key policy is created on coin init:
+There are 2 options for coin initialisation in Komodo DeFi API: legacy and a new one. We will use the standalone coin as an example of both paths:<br>
 
 Before any coin addition the crypto_ctx in MmCtx is initialised at mm2 startup in `lp_init` fn. Param "passphrase" must be set in ctx.conf for crypto_ctx init. The crypto_ctx is initialised depending on "enable_hd" ctx.conf param, either as KeyPairPolicy::Iguana or `GlobalHDAccount` (see `CryptoCtx::init_with_global_hd_account` and `CryptoCtx::init_with_iguana_passphrase` fn). So currently `MmCtx::crypto_ctx` is always initialised with a keypair (Note the Trezor context cannot be initialised at mm2 startup).<br>
 
