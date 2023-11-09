@@ -56,6 +56,6 @@ Then the same `UtxoArcBuilder::new().build()` object is used here too to create 
 
 BTW maybe there is a **bug** in new init option:<br>
 For the new init option the initialisation result should be obtained with `get_activation_result` fn, which calls `enable_coin_balance` fn, which in turn calls `enable_hd_wallet` fn for the DerivationMethod::HDWallet path. This `enable_hd_wallet` fn, if the wallet accounts list is empty, creates a new account with `coin.create_new_account` fn. This `coin.create_new_account` creates a new account with INIT_ACCOUNT_ID = 0 and calls `coin.extract_extended_pubkey` fn which always extracts a pubkey for trezor coin or throws CoinDoesntSupportTrezor error. So it looks like the new init option will work only from trezor wallet (and would fail if we call it with PrivKeyActivationPolicy::ContextPrivKey (meaning Iguana or HdWallet).<br>
-**Update**: fixed in evm-hd-wallet branch, check the new version of `extract_extended_pubkey` fn there
+**Update**: fixed in evm-hd-wallet branch, check the new version of `extract_extended_pubkey` fn in lp_coins.rs there
 
 
