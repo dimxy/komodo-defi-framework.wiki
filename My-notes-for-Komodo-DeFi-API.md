@@ -6,9 +6,9 @@ Note that I tried only legacy emulator
 * Note that Emulator requires window GUI (can't run on VPC). Update: you can set env SDL_VIDEODRIVER=dummy and run it nointeractive
 * to configure Emulator - create a wallet you need to use Trezor Suite (web or GUI). Trezor Suite needs the bridge which can be downloaded from trezor.io (as dmg for macos. I installed it and the bridge started automatically. I could not connect with the bridge autostarted with no params, so I copied it from the install directory and removed the app). I ran bridge as `./trezord  -e 21324`. Note that you need to run trezord before Trezor Suite (if it is desktop version) as it loads its own version which cannot connect to legacy trezor for some reason (wrong -e default param possibly)
 * When started Trezor Suite wait for some time to let it find the trezor emulator.
-* Note that rebuilding emulator overrides emulator flash file emulator.img (with your wallet), so copy it before rebuilding 
-* When configure the wallet do not set PIN (not supported in adex)
-* Do wallet backup when configure to recover the wallet if emulator.img lost - emulator will show on its screen wallet words - write them down
+* Note that rebuilding emulator overrides emulator flash file emulator.img (with your wallet setting where apparently your wallet seed is stored), so copy it before rebuilding 
+* When configure the wallet do not set PIN (not supported in adex yet)
+* Perform wallet backup when you are recovering it after the emulator.img was lost - emulator will show on its screen wallet words - write them down
 * Before running a komodo-defi test for emulator, stop the Trezor Suite. Also be aware emulator may hang sometimes and needs to be restarted.
 
 <br>
