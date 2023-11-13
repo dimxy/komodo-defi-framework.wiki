@@ -1,7 +1,7 @@
 
 ### Building Trezor emulator hints
 How to build and user Trezor emulator (Note that I tried only legacy emulator "One" version):
-* Install and always work from Poetry shell to build emulator
+* Install Poetry and always work from Poetry shell to build emulator
 * the executable is `trezor-firmware/legacy/firmware/trezor.elf` (no params)
 * Note that Emulator requires window GUI (can't run on VPC). Update: you can set env SDL_VIDEODRIVER=dummy and run it nointeractive
 * to configure Emulator - create a wallet you need to use Trezor Suite (web or GUI). Trezor Suite needs the bridge which can be downloaded from trezor.io (as dmg for macos. I installed it and the bridge started automatically. I could not connect with the bridge autostarted with no params, so I copied it from the install directory and removed the app). I ran bridge as `./trezord  -e 21324`. Note that you need to run trezord before Trezor Suite (if it is desktop version) as it loads its own version which cannot connect to legacy trezor for some reason (wrong -e default param possibly)
