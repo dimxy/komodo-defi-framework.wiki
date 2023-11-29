@@ -72,8 +72,9 @@ curl --url "http://127.0.0.1:7783" --data '{
      "type": "ETH",
      "tx": {
         "to": "0x7Bc1bBDD6A0a722fC9bffC49c921B685ECB84b94",
-        "value": "0x1000",
-        "gas_limit": "21000"
+        "value": "1.2345",
+        "gas_limit": "21000",
+        "data": "DEAD1234567890"
      }
   }
 }'
