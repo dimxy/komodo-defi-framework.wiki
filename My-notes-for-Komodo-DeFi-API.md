@@ -60,7 +60,7 @@ For the new init option the initialisation result should be obtained with `get_a
 **Update**: fixed in evm-hd-wallet branch, check the new version of `extract_extended_pubkey` fn in lp_coins.rs there
 
 ### MM2 internal private key
-Note that there is an internal privkey used in p2p (swap) exchanges and generated for Komodo coin. It is always generated even if a hardware wallet is initialized. (TODO: use hardware wallet key instead)
+Note that there is an internal privkey used in p2p (swap) exchanges and generated for Komodo coin. It is always generated even if a hardware wallet is initialized. (TODO: use hardware wallet key instead). See hw_ctx.rmd160() call.
  
 
 
