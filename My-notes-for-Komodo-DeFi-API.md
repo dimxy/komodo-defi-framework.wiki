@@ -66,6 +66,16 @@ Note that there is an internal privkey used in p2p (swap) exchanges and generate
 Recently we agreed not to rebase my development feature branch on the dev branch but to do merge 'dev' instead. This is done to more easily see changes that I did when added recent 'dev' changes. First try was not successful: when I did merge dev to my branch (feature-add-script-type-to-address) in SourceTree and fixed changes I reloaded the SourceTree app and when I was about to create the merge commit SourceTree did not offer the commit message and I had to create my own one. I think this led to an improper (unrecognisable?) merge commit created. As a result when I tried to do a pull request of my branch to the dev branch I saw red label 'could not automatically merge'.<br>
 When I tired to merge again and got a merge commit message auto-created by SourceTree (git) and again made a pull request the PR label was green already. Plus after creation the second PR I clicked the merge commit and Github showed me a compact 'condensed version' of this commit with only my added changes to the huge amount of recent code pulled from 'dev' branch. I had also an option to see 'full version' of the merge commit.<br>
 In the first case (with the merge commit created myself) I did not see the condensed version but only full one.<br>
-I guess it is important to create a proper merge commit with a git auto-created commit message.  
+I guess it is important to create a proper merge commit with a git auto-created commit message?<br>
+But it looks like the cause is not the commit message but in that github could not identify the commit as merge. Apparently a commit is 'merge' when it has more than one parent (https://stackoverflow.com/questions/74478550/is-there-a-way-to-tell-if-a-git-commit-is-a-merge). Indeed, for the first myself created 'merge-commit' it was only one parent:<br>
+```
+git show --pretty=%ph --quiet a705919
+e5283c317h
+```
+But for the second case it was two parents (merge commit indeed):
+```
+git show --pretty=%ph --quiet 123e3f8
+e5283c317 fc95ef3edh
+```
 
 
