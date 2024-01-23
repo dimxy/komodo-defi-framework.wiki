@@ -77,5 +77,5 @@ But for the second case it was two parents (merge commit indeed):
 git show --pretty=%ph --quiet 123e3f8
 e5283c317 fc95ef3edh
 ```
-
+How could I have lost the parent in the first try? Need to pay attention to the merge commit next time 
 
