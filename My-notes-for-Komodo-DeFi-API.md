@@ -79,3 +79,8 @@ e5283c317 fc95ef3edh
 ```
 How could I have lost the parent in the first try? Need to pay attention to the merge commit next time 
 
+### How Trezor invokes pin
+All eth and btc calls to the trezor device is protected with pin, including getting address or pubkey calls (see CHECK_PIN in the firmware code).
+The device auto locks its storage with default timeout of 10 min and unlocks it by requesting the pin.
+Few calls like fsm_msgTxAck and fsm_msgEthereumTxAck do not ask pin but check that storage is unlocked (see CHECK_UNLOCKED)
+
