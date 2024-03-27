@@ -84,3 +84,9 @@ All eth and btc calls to the trezor device is protected with pin, including gett
 The device auto locks its storage with default timeout of 10 min and unlocks it by requesting the pin.
 Few calls like fsm_msgTxAck and fsm_msgEthereumTxAck do not ask pin but check that storage is unlocked (see CHECK_UNLOCKED)
 
+### Hardened and non-hardened derivation 
+Just to memorise how it works.<br>
+Here is a sample derivation path: "m/44'/0'/0'/0/0".<br>
+The hardened path is `path_to_coin`: "m/44'/0'/0'" that is derivation from privkey is used to this level.<br>
+But `address_to_account` part is non-hardened (".../0/0") so derivation from pubkey is used to generate accounts.<br>
+
