@@ -1,4 +1,5 @@
 ###  How we could refactor KDF errors
+(inspired by [meteroid project](https://github.com/meteroid-oss/meteroid))
 
 
 Today in the KDF codebase we have too many errors, which apparently are created without a single strategy.<br>
@@ -16,8 +17,19 @@ impl From<PaymentStatusErr> for ValidatePaymentError {
     }
 }
 ```
-I think PaymentStatusErr was added when status_and_htlc_params_from_tx_data() function was created but do we need to make a new error when some new function or struct with methods are added? Too many errors, duplications and conversion code.
-Instead of 'PaymentStatusErr' we can have a generalised error like 'SwapDataError' for many cases.
+I think PaymentStatusErr was added when status_and_htlc_params_from_tx_data() function was created but do we need to make a new error when some new function or struct with methods are added? This leads to too many errors and duplications and a lot of conversion code.
+Instead of a single-use 'PaymentStatusErr' we can have a more generalised error like 'SwapDataError' for many use cases.
+Instead of mapping each PaymentStatusErr options to ValidatePaymentError options we could do use a lower error as an upper error option, like this:
+```
+enum ValidatePaymentError {
+    #[from_stringify("SwapDataError")]
+    SwapDataError(String),
+}
+```
+
+Basically, let us define an error hierarchy with general errors and try to use them as-is or extend them, instead of creating each time a new error enum type.<br>
+Here is a possible hierarchy:
+
 
 
 ### Other suggestions
