@@ -5,7 +5,7 @@
 Today in the KDF codebase we have too many errors, which apparently are created without a single strategy.<br>
 Many error enums contain same duplicate variants (example CoinFindError).<br>
 Number of error enums itself is too big.
-In many cases we do not process error enum variants in code (for e.g. in match) and just convert them to upper error enums. That is, we have a lot of code just to convert errors, like this:
+In many cases we do not process error enum variants in code (in match) so we basically do not need them, but only convert them to upper error enums. That is, we have a lot of code just to convert errors, like this:
 ```
 impl From<PaymentStatusErr> for ValidatePaymentError {
     fn from(err: PaymentStatusErr) -> Self {
@@ -17,9 +17,9 @@ impl From<PaymentStatusErr> for ValidatePaymentError {
     }
 }
 ```
-I think PaymentStatusErr was added when status_and_htlc_params_from_tx_data() function was created but do we need to make a new error when some new function or struct with methods are added? This leads to too many errors and duplications and a lot of conversion code.
-Instead of a single-use 'PaymentStatusErr' we can have a more generalised error like 'SwapDataError' for many use cases.
-Instead of mapping each PaymentStatusErr variants to ValidatePaymentError variants we could do use a lower error as one upper error's variant, like this:
+For this case I think PaymentStatusErr was added when the status_and_htlc_params_from_tx_data() function was created, but do we really need to create a new error when some new function or struct with methods is added? This leads to excess number of errors and duplications and a lot of conversion code.
+Instead of a single-use 'PaymentStatusErr' we could have a more generalised error like 'SwapDataError' for many use cases.
+Also, instead of mapping each PaymentStatusErr variant to ValidatePaymentError variants we could use new SwapDataError as one variant in the upper error, like this:
 ```
 enum ValidatePaymentError {
     #[from_stringify("SwapDataError")]
