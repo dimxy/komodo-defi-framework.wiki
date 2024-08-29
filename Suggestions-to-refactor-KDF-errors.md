@@ -18,7 +18,7 @@ impl From<PaymentStatusErr> for ValidatePaymentError {
 }
 ```
 For this case I think PaymentStatusErr was added when the status_and_htlc_params_from_tx_data() function was created.<br>
-But do we really need to create a new error when some new function or struct with methods is added? This leads to excess number of errors and duplications and a lot of conversion code.<br>
+But do we really need to create a new error when some new function or struct with methods is added? This leads to excess number of errors and duplications and a lot of conversion code.<br><br>
 Instead of a one-time-use specific 'PaymentStatusErr' type we could have a more general error like 'SwapDataError', for many use cases (functions and methods). Also, instead of mapping each PaymentStatusErr variant to ValidatePaymentError variants we could use new SwapDataError as one variant in the upper error, like this:
 ```
 enum ValidatePaymentError {
