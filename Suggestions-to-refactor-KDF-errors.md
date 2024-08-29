@@ -17,8 +17,10 @@ impl From<PaymentStatusErr> for ValidatePaymentError {
     }
 }
 ```
-For this case I think PaymentStatusErr was added when the status_and_htlc_params_from_tx_data() function was created, but do we really need to create a new error when some new function or struct with methods is added? This leads to excess number of errors and duplications and a lot of conversion code.
-Instead of a one-time-use 'PaymentStatusErr' we could have a more generalised error like 'SwapDataError', for many use cases.
+For this case I think PaymentStatusErr was added when the status_and_htlc_params_from_tx_data() function was created.<br>
+But do we really need to create a new error when some new function or struct with methods is added?<br> 
+This leads to excess number of errors and duplications and a lot of conversion code.<br>
+Instead of a one-time-use 'PaymentStatusErr' we could have a more generalised error like 'SwapDataError', for many use cases.<br>
 Also, instead of mapping each PaymentStatusErr variant to ValidatePaymentError variants we could use new SwapDataError as one variant in the upper error, like this:
 ```
 enum ValidatePaymentError {
@@ -27,7 +29,7 @@ enum ValidatePaymentError {
 }
 ```
 
-Basically, let us define an error hierarchy with general errors, more or less stable. So when we need to return an error in code  try to use them as-is or extend them, instead of creating each time a new error enum type.<br>
+Basically, let us define an error hierarchy with general errors, more or less stable. So when we need to return an error in code try to use an existing error, extend it if needed, instead of creating too many new error enum types.<br>
 Here is a possible error hierarchy:
 ![KDF Errors](https://github.com/dimxy/images/blob/master/kdf-errors.drawio.png)
 So we basically define one error for each group of code. Here we have 3 layers of errors: API, domain and infrastructure.<br>
