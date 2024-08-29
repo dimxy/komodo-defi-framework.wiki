@@ -3,9 +3,9 @@
 
 
 Today in the KDF codebase we have too many errors, which apparently are created without a single strategy.<br>
-Many error enums contain same duplicate option (example CoinFindError).<br>
+Many error enums contain same duplicate variants (example CoinFindError).<br>
 Number of error enums itself is too big.
-In most cases we do not use error enum options in code (for e.g. in match) and just convert them to upper error enums - we have a lot of code just to convert errors like this:
+In many cases we do not process error enum variants in code (for e.g. in match) and just convert them to upper error enums. That is, we have a lot of code just to convert errors, like this:
 ```
 impl From<PaymentStatusErr> for ValidatePaymentError {
     fn from(err: PaymentStatusErr) -> Self {
@@ -19,7 +19,7 @@ impl From<PaymentStatusErr> for ValidatePaymentError {
 ```
 I think PaymentStatusErr was added when status_and_htlc_params_from_tx_data() function was created but do we need to make a new error when some new function or struct with methods are added? This leads to too many errors and duplications and a lot of conversion code.
 Instead of a single-use 'PaymentStatusErr' we can have a more generalised error like 'SwapDataError' for many use cases.
-Instead of mapping each PaymentStatusErr options to ValidatePaymentError options we could do use a lower error as an upper error option, like this:
+Instead of mapping each PaymentStatusErr variants to ValidatePaymentError variants we could do use a lower error as one upper error's variant, like this:
 ```
 enum ValidatePaymentError {
     #[from_stringify("SwapDataError")]
@@ -30,14 +30,14 @@ enum ValidatePaymentError {
 Basically, let us define an error hierarchy with general errors, more or less stable. So when we need to return an error in code  try to use them as-is or extend them, instead of creating each time a new error enum type.<br>
 Here is a possible error hierarchy:
 ![KDF Errors](https://github.com/dimxy/images/blob/master/kdf-errors.drawio.png)
-So we basically have 3 layers: API, domain and infrastructure.<br>
-* ApiErrors (or RpcErrors) are returned to the user by our rpc. I think we need a similar representation for them. We already add HTTP code. We also may serialise all identically, for e.g.: `{ "status": .., "title": .., "detail": .., "source": ..}`. I suggest not to create a new API error for each rpc call but try to logically group our RPCs (like on the picture) and make one or few errors for each group.
-* Domain errors are where business logic is processed. It's not easy to define this structure once and for all and should be done iterations. I only think it's better to try limit such errors (or it would be hard to understand it).
+So we basically define one error for each group of code. Here we have 3 layers of errors: API, domain and infrastructure.<br>
+* ApiErrors (or RpcErrors) are returned to the user by our rpc. I think we need a similar representation for them. We already add HTTP code. We also may serialise all identically, for e.g.: `{ "status": .., "title": .., "detail": .., "source": ..}`. I suggest not to create a new API error for each rpc call but try to logically group our RPCs (like on the picture) and make one (or few errors) for each group.
+* Domain errors are where business logic is processed. It's not easy to define this structure once and for all and should be done iterations. I only think it's better to limit the number of such errors (or it would be hard to remember and use them).
 * Infrastructure errors pack error or statuses from downstream services (DB, electrum, web3 eth).
 
-Again, I suggest for a domain error try not to map each its options to an upper API error but make the domain error an option (and use our from_stringify macro to generate 'from' code).<br>
+Again, I suggest for some domain error try not to map each its variants into an upper API error variants but make the domain error just a variant (and use our from_stringify macro to generate 'from' code).<br>
 Same for infrastructure and domain errors.<br>
-Ofc, any API domain or infrastructure errors could be extended with simple options whenever needed, like InvalidParam:
+Ofc, any API domain or infrastructure errors could be extended with simple variants whenever needed, like InvalidParam:
 ```
 enum ValidatePaymentError {
     #[from_stringify("SwapDataError")]
@@ -45,12 +45,17 @@ enum ValidatePaymentError {
     InvalidParam(String)
 }
 ```
-
+More considerations
+If we share same error within same API group we will have less duplications like `CoinNotSupported` (than if we have many error enums).
+And even better, if instead of using CoinNotSupported and CoinIsNotActive in each API Error we use one domain error like CoinConfigError (having both those variants) we will get less duplication in all API errors.
 
 ### Other suggestions
 Follow naming conventions: 
-* we have both '..Error' and '..Err' ending (like 'WithdrawError' and 'PaymentStatusErr'). Let's always use '..Error'
-* let's use 'RpcError' (or 'ApiError') in top-level errors returned by rpc implementation functions. I think ApiError is better because we have rpc errors when interacting with electrum  
+* Now we have both '..Error' and '..Err' ending (like 'WithdrawError' and 'PaymentStatusErr') - let's always use '..Error'.
+* Let's always use 'RpcError' (or 'ApiError') in the names of top-level errors returned by our rpc implementation functions. (I think ApiError may be better because we have lower level rpc error names when interacting with electrum, but the other option would work well too if used consistently).
+* Let's try not to use 'InternalError' variant as, I guess, this is used when we could not pick a better name. I believe if we have consistent stable error structure, we won't need this.
+* Maybe we sometime could reduce extra errors like PlatformCoinIsNotActivated and CoinIsNotActive to only CoinIsNotActive.
+
 
 
 
