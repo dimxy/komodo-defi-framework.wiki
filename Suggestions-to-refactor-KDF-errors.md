@@ -27,10 +27,11 @@ enum ValidatePaymentError {
 }
 ```
 
-Basically, let us define an error hierarchy with general errors, more or less stable. So when we need to return an error in code try to use an existing error, extend it if needed, instead of creating too many new error enum types.<br>
-Here is a possible error hierarchy:
+So the idea is to have less quantity of errors and make them more general and reusable.<br>
+Basically, let us define an hierarchy with general errors and try to make it more or less stable. When we need an error in new code try to use an existing error, extend it if needed, instead of creating too many new error types.<br>
+Here is a possible hierarchy of general errors:
 ![KDF Errors](https://github.com/dimxy/images/blob/master/kdf-errors.drawio.png)
-So we basically define one error for each group of code. Here we have 3 layers of errors: API, domain and infrastructure.<br>
+So we basically define one general error for each logical group of code. There are 3 layers of errors: API, domain and infrastructure:<br>
 * API layer (named RpcErrors or ApiErrors) is errors returned to the user by our rpc. I think we need a similar json representation for all of them. We already add HTTP code serialised. We also may serialise other fields identically, for e.g.: `{ "status": .., "title": .., "detail": .., "source": ..}`. When a new RPC is added I suggest not to create a new API error but try to find a group of similar RPCs (like on the picture) and use the existing error.
 * Domain errors are where business logic is processed. It's not easy to define this structure once and for all and should be done iterations. I only think we should to limit the number of such errors (or it would be hard to remember and use them, and also make them less reusable in API errors).
 * Infrastructure errors contain error or statuses from downstream services (DB, electrum, web3 etc).
