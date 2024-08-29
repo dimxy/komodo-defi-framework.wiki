@@ -46,9 +46,9 @@ enum ValidatePaymentError {
     InvalidParam(String),
 }
 ```
-More considerations:<br>
-If we share same error within same group of API methods (RPCs) we will have less duplications like `CoinNotSupported` (than if we have many error enums).<br>
-And even better, if instead of using CoinNotSupported and CoinIsNotActive variants in each API Error we use one domain error like CoinConfigError (having both those variants) we will get less duplication in all API errors.
+Consider this:<br>
+If we share same API error within same group of API methods (RPCs) we will not have duplications like `CoinNotSupported` than if we have many error enums (for this group of RPCs).<br>
+And even better, if instead of adding CoinNotSupported and CoinIsNotActive variants in each API Error we add one variant as a whole domain error like CoinConfigError (having both those variants) we will avoid such duplication in all API errors.
 
 ### More suggestions
 Follow naming conventions: 
