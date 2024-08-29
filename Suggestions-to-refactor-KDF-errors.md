@@ -27,9 +27,24 @@ enum ValidatePaymentError {
 }
 ```
 
-Basically, let us define an error hierarchy with general errors and try to use them as-is or extend them, instead of creating each time a new error enum type.<br>
-Here is a possible hierarchy:
-![KDF Errors](https://github.com/dimxy/images#:~:text=kdf%2Derrors.drawio.png)
+Basically, let us define an error hierarchy with general errors, more or less stable. So when we need to return an error in code  try to use them as-is or extend them, instead of creating each time a new error enum type.<br>
+Here is a possible error hierarchy:
+![KDF Errors](https://github.com/dimxy/images/blob/master/kdf-errors.drawio.png)
+So we basically have 3 layers: API, domain and infrastructure.<br>
+* ApiErrors (or RpcErrors) are returned to the user by our rpc. I think we need a similar representation for them. We already add HTTP code. We also may serialise all identically, for e.g.: `{ "status": .., "title": .., "detail": .., "source": ..}`. I suggest not to create a new API error for each rpc call but try to logically group our RPCs (like on the picture) and make one or few errors for each group.
+* Domain errors are where business logic is processed. It's not easy to define this structure once and for all and should be done iterations. I only think it's better to try limit such errors (or it would be hard to understand it).
+* Infrastructure errors pack error or statuses from downstream services (DB, electrum, web3 eth).
+
+Again, I suggest for a domain error try not to map each its options to an upper API error but make the domain error an option (and use our from_stringify macro to generate 'from' code).<br>
+Same for infrastructure and domain errors.<br>
+Ofc, any API domain or infrastructure errors could be extended with simple options whenever needed, like InvalidParam:
+```
+enum ValidatePaymentError {
+    #[from_stringify("SwapDataError")]
+    SwapDataError(String),
+    InvalidParam(String)
+}
+```
 
 
 ### Other suggestions
