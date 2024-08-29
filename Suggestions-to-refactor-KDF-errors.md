@@ -18,7 +18,7 @@ impl From<PaymentStatusErr> for ValidatePaymentError {
 }
 ```
 For this case I think PaymentStatusErr was added when the status_and_htlc_params_from_tx_data() function was created, but do we really need to create a new error when some new function or struct with methods is added? This leads to excess number of errors and duplications and a lot of conversion code.
-Instead of a single-use 'PaymentStatusErr' we could have a more generalised error like 'SwapDataError' for many use cases.
+Instead of a one-time-use 'PaymentStatusErr' we could have a more generalised error like 'SwapDataError', for many use cases.
 Also, instead of mapping each PaymentStatusErr variant to ValidatePaymentError variants we could use new SwapDataError as one variant in the upper error, like this:
 ```
 enum ValidatePaymentError {
@@ -32,10 +32,10 @@ Here is a possible error hierarchy:
 ![KDF Errors](https://github.com/dimxy/images/blob/master/kdf-errors.drawio.png)
 So we basically define one error for each group of code. Here we have 3 layers of errors: API, domain and infrastructure.<br>
 * API layer (named RpcErrors or ApiErrors) is errors returned to the user by our rpc. I think we need a similar json representation for all of them. We already add HTTP code serialised. We also may serialise other fields identically, for e.g.: `{ "status": .., "title": .., "detail": .., "source": ..}`. When a new RPC is added I suggest not to create a new API error but try to find a group of similar RPCs (like on the picture) and use the existing error.
-* Domain errors are where business logic is processed. It's not easy to define this structure once and for all and should be done iterations. I only think it's better to limit the number of such errors (or it would be hard to remember and use them).
-* Infrastructure errors pack error or statuses from downstream services (DB, electrum, web3 eth).
+* Domain errors are where business logic is processed. It's not easy to define this structure once and for all and should be done iterations. I only think we should to limit the number of such errors (or it would be hard to remember and use them, and also make them less reusable in API errors).
+* Infrastructure errors contain error or statuses from downstream services (DB, electrum, web3 etc).
 
-Again, I suggest for some domain error try not to map each its variants into an upper API error variants but simple make the domain error enum a variant (we can use macro to generate 'from' code) - we will get all lower error variants at once.<br>
+Again, I suggest for any domain error try not to map each its variants into an upper API error variants, but simply make it a variant in API error enum (we can use macro to generate 'from' code) - then we will get all possible lower error variants.<br>
 Same for infrastructure and domain errors.<br>
 Ofc, any API domain or infrastructure errors could be extended with simple variants whenever needed, like InvalidParam:
 ```
