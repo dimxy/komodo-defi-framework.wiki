@@ -55,7 +55,8 @@ And even better, if instead of using CoinNotSupported and CoinIsNotActive varian
 Follow naming conventions: 
 * Now we have both '..Error' and '..Err' ending (like 'WithdrawError' and 'PaymentStatusErr') - let's always use '..Error'.
 * Let's always use 'RpcError' (or 'ApiError') in the names of top-level errors returned by our rpc functions. (I think ApiError may be better because we have lower level rpc error names when interacting with electrum, but the other option would work well too if used consistently).
-* Let's try not to use 'InternalError' variant as, I guess, this is used when we could not pick a better name. I believe if we have consistent stable error structure, we won't need this.
+Try to use less entities or defaults:
+* Let's try not to use 'InternalError' variant as, I guess, this is used when we could not pick a better name (as a default). I believe if we have consistent stable error structure, we won't need this.
 * Maybe we sometimes could reduce extra errors like PlatformCoinIsNotActivated and CoinIsNotActive to only CoinIsNotActive.
 
 
