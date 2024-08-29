@@ -1,7 +1,6 @@
-###  How we could refactor KDF errors
 (inspired by [meteroid project](https://github.com/meteroid-oss/meteroid))
 
-
+### What's wrong with KDF errors?
 Today in the KDF codebase we have too many errors, which apparently are created without a single strategy.<br>
 Many error enums contain same duplicate variants (example CoinFindError).<br>
 Number of error enums itself is too big.
@@ -27,6 +26,7 @@ enum ValidatePaymentError {
 }
 ```
 
+###  How to refactor errors
 So the idea is to have less quantity of errors and make them more general and reusable.<br>
 Basically, let us define an hierarchy with general errors and try to make it more or less stable. When we need an error in new code try to use an existing error, extend it if needed, instead of creating too many new error types.<br>
 Here is a possible hierarchy of general errors:
@@ -53,7 +53,8 @@ And even better, if instead of using CoinNotSupported and CoinIsNotActive varian
 ### Other suggestions
 Follow naming conventions: 
 * Now we have both '..Error' and '..Err' ending (like 'WithdrawError' and 'PaymentStatusErr') - let's always use '..Error'.
-* Let's always use 'RpcError' (or 'ApiError') in the names of top-level errors returned by our rpc functions. (I think ApiError may be better because we have lower level rpc error names when interacting with electrum, but the other option would work well too if used consistently).
+* Let's always use 'RpcError' (or 'ApiError') in the names of top-level errors returned by our rpc functions. (I think ApiError may be better because we have lower level rpc error names when interacting with electrum, but the other option would work well too if used consistently).<br>
+
 Try to use less entities or defaults:
 * Let's try not to use 'InternalError' variant as, I guess, this is used when we could not pick a better name (as a default). I believe if we have consistent stable error structure, we won't need this.
 * Maybe we sometimes could reduce extra errors like PlatformCoinIsNotActivated and CoinIsNotActive to only CoinIsNotActive.
