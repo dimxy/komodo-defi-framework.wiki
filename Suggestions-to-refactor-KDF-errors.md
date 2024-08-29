@@ -29,7 +29,7 @@ enum ValidatePaymentError {
 
 Basically, let us define an error hierarchy with general errors and try to use them as-is or extend them, instead of creating each time a new error enum type.<br>
 Here is a possible hierarchy:
-
+![KDF Errors](https://github.com/dimxy/images#:~:text=kdf%2Derrors.drawio.png)
 
 
 ### Other suggestions
