@@ -31,7 +31,7 @@ Basically, let us define an error hierarchy with general errors, more or less st
 Here is a possible error hierarchy:
 ![KDF Errors](https://github.com/dimxy/images/blob/master/kdf-errors.drawio.png)
 So we basically define one error for each group of code. Here we have 3 layers of errors: API, domain and infrastructure.<br>
-* ApiErrors (or RpcErrors) are returned to the user by our rpc. I think we need a similar representation for them. We already add HTTP code. We also may serialise all identically, for e.g.: `{ "status": .., "title": .., "detail": .., "source": ..}`. I suggest not to create a new API error for each rpc call but try to logically group our RPCs (like on the picture) and make one (or few errors) for each group.
+* API layer (named RpcErrors or ApiErrors) is errors returned to the user by our rpc. I think we need a similar json representation for all of them. We already add HTTP code serialised. We also may serialise other fields identically, for e.g.: `{ "status": .., "title": .., "detail": .., "source": ..}`. When a new RPC is added I suggest not to create a new API error but try to find a group of similar RPCs (like on the picture) and use the existing error.
 * Domain errors are where business logic is processed. It's not easy to define this structure once and for all and should be done iterations. I only think it's better to limit the number of such errors (or it would be hard to remember and use them).
 * Infrastructure errors pack error or statuses from downstream services (DB, electrum, web3 eth).
 
@@ -54,7 +54,7 @@ Follow naming conventions:
 * Now we have both '..Error' and '..Err' ending (like 'WithdrawError' and 'PaymentStatusErr') - let's always use '..Error'.
 * Let's always use 'RpcError' (or 'ApiError') in the names of top-level errors returned by our rpc implementation functions. (I think ApiError may be better because we have lower level rpc error names when interacting with electrum, but the other option would work well too if used consistently).
 * Let's try not to use 'InternalError' variant as, I guess, this is used when we could not pick a better name. I believe if we have consistent stable error structure, we won't need this.
-* Maybe we sometime could reduce extra errors like PlatformCoinIsNotActivated and CoinIsNotActive to only CoinIsNotActive.
+* Maybe we sometimes could reduce extra errors like PlatformCoinIsNotActivated and CoinIsNotActive to only CoinIsNotActive.
 
 
 
