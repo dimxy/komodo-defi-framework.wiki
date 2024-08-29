@@ -50,7 +50,7 @@ More considerations:<br>
 If we share same error within same group of API methods (RPCs) we will have less duplications like `CoinNotSupported` (than if we have many error enums).<br>
 And even better, if instead of using CoinNotSupported and CoinIsNotActive variants in each API Error we use one domain error like CoinConfigError (having both those variants) we will get less duplication in all API errors.
 
-### Other suggestions
+### More suggestions
 Follow naming conventions: 
 * Now we have both '..Error' and '..Err' ending (like 'WithdrawError' and 'PaymentStatusErr') - let's always use '..Error'.
 * Let's always use 'RpcError' (or 'ApiError') in the names of top-level errors returned by our rpc functions. (I think ApiError may be better because we have lower level rpc error names when interacting with electrum, but the other option would work well too if used consistently).<br>
