@@ -35,18 +35,18 @@ So we basically define one error for each group of code. Here we have 3 layers o
 * Domain errors are where business logic is processed. It's not easy to define this structure once and for all and should be done iterations. I only think it's better to limit the number of such errors (or it would be hard to remember and use them).
 * Infrastructure errors pack error or statuses from downstream services (DB, electrum, web3 eth).
 
-Again, I suggest for some domain error try not to map each its variants into an upper API error variants but make the domain error just a variant (and use our from_stringify macro to generate 'from' code).<br>
+Again, I suggest for some domain error try not to map each its variants into an upper API error variants but simple make the domain error enum a variant (we can use macro to generate 'from' code) - we will get all lower error variants at once.<br>
 Same for infrastructure and domain errors.<br>
 Ofc, any API domain or infrastructure errors could be extended with simple variants whenever needed, like InvalidParam:
 ```
 enum ValidatePaymentError {
     #[from_stringify("SwapDataError")]
     SwapDataError(String),
-    InvalidParam(String)
+    InvalidParam(String),
 }
 ```
-More considerations
-If we share same error within same API group we will have less duplications like `CoinNotSupported` (than if we have many error enums).
+More considerations:<br>
+If we share same error within same group of API methods (RPCs) we will have less duplications like `CoinNotSupported` (than if we have many error enums).<br>
 And even better, if instead of using CoinNotSupported and CoinIsNotActive variants in each API Error we use one domain error like CoinConfigError (having both those variants) we will get less duplication in all API errors.
 
 ### Other suggestions
