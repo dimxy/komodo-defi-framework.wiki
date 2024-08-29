@@ -47,12 +47,12 @@ enum ValidatePaymentError {
 ```
 More considerations
 If we share same error within same API group we will have less duplications like `CoinNotSupported` (than if we have many error enums).
-And even better, if instead of using CoinNotSupported and CoinIsNotActive in each API Error we use one domain error like CoinConfigError (having both those variants) we will get less duplication in all API errors.
+And even better, if instead of using CoinNotSupported and CoinIsNotActive variants in each API Error we use one domain error like CoinConfigError (having both those variants) we will get less duplication in all API errors.
 
 ### Other suggestions
 Follow naming conventions: 
 * Now we have both '..Error' and '..Err' ending (like 'WithdrawError' and 'PaymentStatusErr') - let's always use '..Error'.
-* Let's always use 'RpcError' (or 'ApiError') in the names of top-level errors returned by our rpc implementation functions. (I think ApiError may be better because we have lower level rpc error names when interacting with electrum, but the other option would work well too if used consistently).
+* Let's always use 'RpcError' (or 'ApiError') in the names of top-level errors returned by our rpc functions. (I think ApiError may be better because we have lower level rpc error names when interacting with electrum, but the other option would work well too if used consistently).
 * Let's try not to use 'InternalError' variant as, I guess, this is used when we could not pick a better name. I believe if we have consistent stable error structure, we won't need this.
 * Maybe we sometimes could reduce extra errors like PlatformCoinIsNotActivated and CoinIsNotActive to only CoinIsNotActive.
 
