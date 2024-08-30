@@ -59,7 +59,7 @@ Try to use less entities or defaults:
 * Let's try not to use 'InternalError' variant as, I guess, this is used when we could not pick a better name (as a default). I believe if we have consistent stable error structure, we won't need this.
 * Maybe we sometimes could reduce extra errors like PlatformCoinIsNotActivated and CoinIsNotActive to only CoinIsNotActive.
 
-An idea from shamardy:
+An idea from @shamardy:
 * We can use the error hierarchy above as starting point for refactoring our module/crate structure. In this case each error on the diagram will be a single pub error for each module. That means each module may create more private error objects for internal use (but I guess we still should prevent error quantity to grow in uncontrollable way).
 
 
