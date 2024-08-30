@@ -1,6 +1,6 @@
 (inspired by [meteroid project](https://github.com/meteroid-oss/meteroid))
 
-### What's wrong with KDF errors?
+### What's not perfect with KDF errors?
 Today in the KDF codebase we have too many errors, which apparently are created without a single strategy.<br>
 Many error enums contain same duplicate variants (example CoinFindError).<br>
 Number of error enums itself is too big.
