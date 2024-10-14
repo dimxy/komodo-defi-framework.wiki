@@ -90,3 +90,16 @@ Here is a sample derivation path: "m/44'/0'/0'/0/0".<br>
 The hardened path is `path_to_coin`: "m/44'/0'/0'" that is derivation from privkey is used to this level.<br>
 But `address_to_account` part is non-hardened (".../0/0") so derivation from pubkey is used to generate accounts.<br>
 
+
+### fix cargo error failed to select a version for `wasmparser`.
+I got an error:
+```
+failed to select a version for `wasmparser`.
+    ... required by package `wasm-bindgen-cli v0.2.95 (/Users/dimxy/repo/wasm-bindgen/crates/cli)`
+versions that meet the requirements `^0.211` are: 0.211.1, 0.211.0
+
+the package `wasm-bindgen-cli` depends on `wasmparser`, with features: `indexmap` but `wasmparser` does not have these features.
+ It has an optional dependency with that name, but that dependency uses the "dep:" syntax in the features table, so it does not have an implicit feature with that name.
+```
+Fixed by enabling feature 'validate' (which turns on optional dependency 'indexmap') wherever wasmparser is added in Cargo.toml:
+`wasmparser = { version = "0.212", features = ['validate'] }`
