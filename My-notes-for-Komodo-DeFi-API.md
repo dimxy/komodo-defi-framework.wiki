@@ -103,3 +103,6 @@ the package `wasm-bindgen-cli` depends on `wasmparser`, with features: `indexmap
 ```
 Fixed by enabling feature 'validate' (which turns on optional dependency 'indexmap') wherever wasmparser is added in Cargo.toml:
 `wasmparser = { version = "0.212", features = ['validate'] }`
+
+### How to enable logging in MM2 cargo tests
+add env_logger init with `common::log::UnifiedLoggerBuilder::default().init();`
