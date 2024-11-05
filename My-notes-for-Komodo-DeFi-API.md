@@ -116,6 +116,7 @@ Some info about private coins ['zcoin' in the kdf]:
 * fvk - full viewing key
 * viewing_key - key to encrypt/decrypt private transaction's memo field where tx's amount and address are encrypted
 * binding signature - signs tx balance (visible)
+TODO...
 
 
 
