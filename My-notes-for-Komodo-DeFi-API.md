@@ -110,7 +110,7 @@ add env_logger init with `common::log::UnifiedLoggerBuilder::default().init();`
 ### Info how to run zcoin native tests
 Added notes in this [file](https://github.com/KomodoPlatform/komodo-defi-framework/pull/2112/commits/8711131fd95fe6d5b1649cf5297472e3395f7b53)
 
-### Info about private coins and transactions
+### Info about private coins and transactions (relevant for Sapling update)
 Some info about private coins ['zcoin' in the kdf]:
 * z_key, z_spending_key - secret key to sign private transactions shielded spends and sign binding signatures
 * Note - like utxo
@@ -118,6 +118,7 @@ Some info about private coins ['zcoin' in the kdf]:
 * Nullifier - part of SpendDescription, nullifies a previous tx note
 * fvk - full viewing key ...
 * viewing_key - key to encrypt/decrypt private transaction's outputs' part where tx's amount and address are encrypted (to inform the receiver)
+* incoming
 * binding signature - signs private tx balance (visible)
 TODO...
 
