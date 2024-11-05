@@ -112,10 +112,13 @@ Added notes in this [file](https://github.com/KomodoPlatform/komodo-defi-framewo
 
 ### Info about private coins and transactions
 Some info about private coins ['zcoin' in the kdf]:
-* z_key, z_spending_key - secret key to sign private transactions spend descriptions
-* fvk - full viewing key
-* viewing_key - key to encrypt/decrypt private transaction's memo field where tx's amount and address are encrypted
-* binding signature - signs tx balance (visible)
+* z_key, z_spending_key - secret key to sign private transactions shielded spends and sign binding signatures
+* Note - like utxo
+* SpendDescription - like utxo tx input
+* Nullifier - part of SpendDescription, nullifies a previous tx note
+* fvk - full viewing key ...
+* viewing_key - key to encrypt/decrypt private transaction's outputs' part where tx's amount and address are encrypted (to inform the receiver)
+* binding signature - signs private tx balance (visible)
 TODO...
 
 
