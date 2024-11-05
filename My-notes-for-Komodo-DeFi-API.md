@@ -106,3 +106,17 @@ Fixed by enabling feature 'validate' (which turns on optional dependency 'indexm
 
 ### How to enable logging in MM2 cargo tests
 add env_logger init with `common::log::UnifiedLoggerBuilder::default().init();`
+
+### Info how to run zcoin native tests
+Added notes in this [file](https://github.com/KomodoPlatform/komodo-defi-framework/pull/2112/commits/8711131fd95fe6d5b1649cf5297472e3395f7b53)
+
+### Info about private coins and transactions
+Some info about private coins ['zcoin' in the kdf]:
+* z_key, z_spending_key - secret key to sign private transactions spend descriptions
+* fvk - full viewing key
+* viewing_key - key to encrypt/decrypt private transaction's memo field where tx's amount and address are encrypted
+* binding signature - signs tx balance (visible)
+
+
+
+
