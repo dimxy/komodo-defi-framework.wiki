@@ -123,5 +123,41 @@ Some info about private coins ['zcoin' in the kdf]:
 TODO...
 
 
+### How to use [komodefi-wasm-rpc](https://github.com/KomodoPlatform/komodefi-wasm-rpc)
+
+It needs the path to chrome browser - can't configure, fixed in code: 
+```
+-    executablePath: '/usr/bin/google-chrome',
++    executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+```
+Build wasm target in atomicDEX (KDF) repo:
+```CC=/usr/local/opt/llvm/bin/clang AR=/usr/local/opt/llvm/bin/llvm-ar wasm-pack build mm2src/mm2_bin_lib --target web --out-dir wasm_build/deps/pkg/```
+
+Create wasm zip (recursively):
+```
+cd ~/repo/atomicDEX-API/mm2src/mm2_bin_lib/wasm_build/deps/pkg
+zip -r kdf_wasm.zip # (better to omit .gitgnore package.json though) 
+```
+copy kdf_wasm.zip to komodefi-wasm-rpc installation:
+```
+cp ~/repo/atomicDEX-API/mm2src/mm2_bin_lib/wasm_build/deps/pkg/kdf_wasm3.zip .
+```
+update kdf files in komodefi-wasm-rpc:
+```
+./update_wasm_local.sh  /Users/dimxy/repo/komodefi-wasm-rpc/kdf_wasm.zip. # use full path with kdf_wasm.zip
+```
+It should finish without copy or other errors.
+
+Then start two modules:
+```
+yarn preview
+node server.cjs
+```
+
+To call KDF rpc fix the 'rpc' and 'userpass' source and test bash-script using them:
+add 'endpoint=rpc' var to the rpc files.
+add the 'endpoint' to the KDF url in bash-scripts
+fix password in the userpass file
+ 
 
 
