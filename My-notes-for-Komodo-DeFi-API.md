@@ -162,8 +162,8 @@ fix password in the userpass file
 ### run tests in zcash librustzcash
 Tried to run test in this tag zcash_primitives 0.13.0-rc.1:<br>
 `cargo test -p zcash_client_sqlite -- --nocapture send_proposed_transfer`<br>
-First got compile error with rustc must be 1.81 (fixed in rust-toolchain.toml)<br>
-Then got error with time lib (not built due to newer rust). Solution: update to newer () proposed ver: `cargo update -p time@0.3.23 --precise 0.3.35.`<br>
+First got compile error that rustc must be 1.81 (fixed this in rust-toolchain.toml)<br>
+Then got error with time lib (not built due to newer rust). Solution: update to the newer (proposed) ver: `cargo update -p time@0.3.23 --precise 0.3.35.`<br>
 However update directly did not work out: `error: failed to select a version for the requirement `time = ">=0.3.22, <0.3.24"`.<br>
 I so needed to edit Cargo.toml and removed upper bound:<br>
 `time = ">=0.3.22" # removed upper bound`<br>
