@@ -160,7 +160,7 @@ add the 'endpoint' to the KDF url in bash-scripts
 fix password in the userpass file
  
 ### run tests in zcash librustzcash
-Tried to run test in this tag zcash_primitives 0.13.0-rc.1:<br>
+Tried to run this test in this tag zcash_primitives 0.13.0-rc.1:<br>
 `cargo test -p zcash_client_sqlite -- --nocapture send_proposed_transfer`<br>
 First got compile error that rustc must be 1.81 (fixed this in rust-toolchain.toml)<br>
 Then got error with time lib (not built due to newer rust). Solution: update to the newer (proposed) ver: `cargo update -p time@0.3.23 --precise 0.3.35.`<br>
@@ -170,8 +170,8 @@ I so needed to edit Cargo.toml and removed upper bound:<br>
 Also I needed to fetch and move ZcashParams:<br>
 `mv ~/Library/Application\ Support/ZcashParams /Users/dimxy/.local/share`
 
-Tests results:
-I wanted to test if it's possible to store unconfirmed notes in the librustzcash db (the received_notes table), to store the change output and show unconfirmed sapling balance. In the komodoplatform librustzcash repo apparently this was not possible because in the received_notes table the field 'nf' has NOT NULL constraint (the field contains nullifier).<br>
+The testing findings:
+Actually I wanted to test if it's possible to store unconfirmed notes in the librustzcash db (in received_notes table), to store the change output and show it in unconfirmed sapling balance. In the komodoplatform librustzcash repo apparently this was not possible because in the received_notes table the field 'nf' has the NOT NULL constraint (this field contains nullifier).<br>
 But in the newer zcash librustzcash `tag: zcash_primitives-0.13.0-rc.1 (67b84c25e06c0009b73d8c0afd91f28393cba4de)` version the sapling_received_notes table already allows to store unconfirmed notes because the field 'nf' has the UNIQUE constraint, which can be NULL. In fact this new version specially tracks the unconfirmed change: see the `change_pending_confirmation` var.
 
 
