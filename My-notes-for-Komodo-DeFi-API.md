@@ -176,11 +176,11 @@ But in the newer zcash librustzcash `tag: zcash_primitives-0.13.0-rc.1 (67b84c25
 
 ### KDF ordermatch workflow:
 Order matching messages and logic: 
-* Maker creates an order sending OrdermatchMessage::MakerOrderCreated
-* Taker sends OrdermatchMessage::TakerRequest to find best orders
-* Maker processes OrdermatchMessage::TakerRequest to find if any orders match by best price (in the `match_with_request` fn). Note that Taker may filter orders by uuids before calling `match_with_request`.  If a match found, Maker broadcasts OrdermatchMessage::MakerReserved (see `let reserved = MakerReserved {..}` and then `broadcast_ordermatch_message` in code). Maker also inserts a maker_match with the reserved order into `orders.matches`
-* Taker receives OrdermatchMessage::MakerReserved and calls `process_maker_reserved` fn. In this fn Taker inserts new reserved_msg into pending_map and then processes all reserved_msg in the `match_reserved` fn. Note that match_reserved fn first does match by MatchBy::Any, MatchBy::Orders and MatchBy::Pubkey and then does match by price
-* Taker, if a match found for MakerReserved, broadcasts TakerConnect message and inserts the match into the Taker order's `matches` map.
+* Maker creates an order sending OrdermatchMessage::MakerOrderCreated.
+* Taker sends OrdermatchMessage::TakerRequest to find best orders.
+* Maker processes OrdermatchMessage::TakerRequest to find if any orders match by best price (in the `match_with_request` fn). Note that Taker may filter orders by uuids before calling `match_with_request`.  If a match found, Maker broadcasts OrdermatchMessage::MakerReserved (see `let reserved = MakerReserved {..}` and then `broadcast_ordermatch_message` in code). Maker also inserts a maker_match with the reserved order into `orders.matches`.
+* Taker receives OrdermatchMessage::MakerReserved and calls `process_maker_reserved` fn. In this fn Taker inserts new reserved_msg into pending_map and then processes all reserved_msg in the `match_reserved` fn. Note that `match_reserved` fn first does match by MatchBy::Orders (that the reserver order uuid is in Taker request list) and MatchBy::Pubkey and then does match by price (this is actually Taker's validation of the order that Maker found and sent).   
+* Taker, if a match found for MakerReserved, broadcasts a TakerConnect message and inserts the match into the Taker order's `matches` map.
 * Maker when receives the TakerConnect starts the swap calling lp_connect_start_bob fn and broadcasts the MakerConnected message.
 * Taker, when receives the MakerConnected message starts the swap calling lp_connected_alice fn.
 * The swap is now running.
