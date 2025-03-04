@@ -174,5 +174,9 @@ The testing findings:
 Actually I wanted to test if it's possible to store unconfirmed notes in the librustzcash db (in received_notes table), to store the change output and show it in unconfirmed sapling balance. In the komodoplatform librustzcash repo apparently this was not possible because in the received_notes table the field 'nf' has the NOT NULL constraint (this field contains nullifier).<br>
 But in the newer zcash librustzcash `tag: zcash_primitives-0.13.0-rc.1 (67b84c25e06c0009b73d8c0afd91f28393cba4de)` version the sapling_received_notes table already allows to store unconfirmed notes because the field 'nf' has the UNIQUE constraint, which can be NULL. In fact this new version specially tracks the unconfirmed change: see the `change_pending_confirmation` var.
 
-
+### KDF ordermatch workflow:
+* Maker creates an order sending OrdermatchMessage::MakerOrderCreated
+* Taker sends OrdermatchMessage::TakerRequest to find best orders
+* Maker processes OrdermatchMessage::TakerRequest to find if any orders match by best price (in the match_with_request fn). Note that Taker may filter orders by uuids before calling match_with_request.  If match found, Maker broadcasts OrdermatchMessage::MakerReserved (see `let reserved = MakerReserved {..}` and then `broadcast_ordermatch_message` in code). Maker also inserts a maker_match with the reserved order into `orders.matches`
+* Taker receives OrdermatchMessage::MakerReserved and calls process_maker_reserved fn. In this fn Taker inserts new reserved_msg into pending_map and then processes all reserved_msg in the `match_reserved` fn. Note that match_reserved fn first does match by MatchBy::Any, MatchBy::Orders and MatchBy::Pubkey and then does match by price
 
