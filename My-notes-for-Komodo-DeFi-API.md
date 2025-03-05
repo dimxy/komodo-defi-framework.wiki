@@ -169,7 +169,7 @@ I so needed to edit Cargo.toml and removed upper bound:<br>
 `time = ">=0.3.22" # removed upper bound`<br>
 Also I needed to fetch and move ZcashParams:<br>
 `mv ~/Library/Application\ Support/ZcashParams /Users/dimxy/.local/share`<br>
-Actually I needed to copy ZcashParams back to `~/Library/Application\ Support` for `cargo test -p mm2_main -- z_coin` to work
+(Actually I needed to copy ZcashParams back in `~/Library/Application\ Support` for `cargo test -p mm2_main -- z_coin` to work.)
 
 The testing findings:
 Actually I wanted to test if it's possible to store unconfirmed notes in the librustzcash db (in received_notes table), to store the change output and show it in unconfirmed sapling balance. In the komodoplatform librustzcash repo apparently this was not possible because in the received_notes table the field 'nf' has the NOT NULL constraint (this field contains nullifier).<br>
