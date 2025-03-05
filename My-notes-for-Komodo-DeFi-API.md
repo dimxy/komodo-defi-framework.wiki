@@ -173,7 +173,7 @@ Also I needed to fetch and move ZcashParams:<br>
 `mv ~/Library/Application\ Support/ZcashParams /Users/dimxy/.local/share`<br>
 (Actually yet I needed to copy ZcashParams back in `~/Library/Application\ Support` for `cargo test -p mm2_main -- z_coin` to work.)
 
-The testing findings:
+The testing findings:<br>
 Actually I wanted to test if it's possible to store unconfirmed notes in the librustzcash db (in received_notes table), to store the change output and show it in unconfirmed sapling balance. In the komodoplatform librustzcash repo apparently this was not possible because in the received_notes table the field 'nf' has the NOT NULL constraint (this field contains nullifier).<br>
 But in the newer zcash librustzcash `tag: zcash_primitives-0.13.0-rc.1 (67b84c25e06c0009b73d8c0afd91f28393cba4de)` version the sapling_received_notes table already allows to store unconfirmed notes because the field 'nf' has the UNIQUE constraint, which can be NULL. In fact this new version specially tracks the unconfirmed change: see the `change_pending_confirmation` var.
 
