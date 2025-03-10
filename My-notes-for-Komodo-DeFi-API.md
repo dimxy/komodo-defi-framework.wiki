@@ -199,7 +199,8 @@ We have seed (relay) and non-seed nodes. Orderbook sync algo is different for bo
 The flow is as follows:<br>
 - When a node (any type) starts the User adds maker orders.
 - Node broadcasts created orders with a 'orbk' MakerOrderCreated message. On receiving this message, all nodes add the order to their orderbooks.
-- Node runs a loop and broarcasts 
+- Node runs a loop and periodically broadcasts a PubkeyKeepAlive message with trie roots (kind of a fingerprint of the hashmap of orders) for each base/rel pair map, for the node pubkey. Nodes, on receiving this message, all process_keep_alive fn: if node is a seed it will proced for any base/rel pair, if the node is not a seed it will proceed only for subscribed base/rel. If proceed needed, the node checks if the trie roots changed, if yes, it will send a SyncPubkeyOrderbookState request to a node peer. On receiving a response, the node updates its orderbook. So, each node is basically triggered by a PubkeyKeepAlive message to do a request and update its orderbook. 
+- User can also call 'orderbook' rpc. On this 
 
 
 
