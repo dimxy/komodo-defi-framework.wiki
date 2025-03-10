@@ -193,3 +193,13 @@ Maker order cancel and update:
 * Maker may update its orders, in this case Maker broadcasts OrdermatchMessage::MakerOrderUpdated msg.
 
 (Note that a Taker order may convert to a Maker order after timeout)
+
+### KDF orderbook flow sync
+We have seed (relay) and non-seed nodes. Orderbook sync algo is different for both of them.<br>
+The flow is as follows:<br>
+- When a node (any type) starts the User adds maker orders.
+- Node broadcasts created orders with a 'orbk' MakerOrderCreated message. On receiving this message, all nodes add the order to their orderbooks.
+- Node runs a loop and broarcasts 
+
+
+
