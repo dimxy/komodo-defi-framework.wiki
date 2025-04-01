@@ -205,4 +205,13 @@ The flow is as follows:<br>
 - Also note: if in the first call to the `orderbook` rpc the orderbook (on the `GetOrderbook` request) was not received (due to some error), User may again call the `orderbook` rpc (for this base/rel pair) but new `GetOrderbook` requests can be sent only before the timeout of 10 sec after the first call to the rpc (when the `subscribed_at` var is set) has passed - meaning the orderbook will be updated by a `SyncPubkeyOrderbookState` request (triggered by a keepalive message) after 10 sec.
 
 
+### How change color in kdf dump log
+look for 'vvv' or 'impl Drop for RaiiDump' or 'ANSI_CODE'.
+Use more visible colors:
+```
+const BLUE_ANSI_CODE: &str = "\x1b[34m"; 
+const GREEN_ANSI_CODE: &str = "\x1b[32m";
+const PURPLE_ANSI_CODE: &str = "\x1b[35m"; // even better visible than green
+```
+
 
