@@ -214,4 +214,17 @@ const GREEN_ANSI_CODE: &str = "\x1b[32m";
 const PURPLE_ANSI_CODE: &str = "\x1b[35m"; // even better visible than green
 ```
 
+### install protoc protocol buffers compiler to build kdf
+If you see build errors like this:
+```
+error: failed to run custom build command for `mm2_main v0.1.0 (/home/ubuntu/komodo-defi-framework/mm2src/mm2_main)`
+
+Caused by:
+  process didn't exit successfully: `/home/ubuntu/komodo-defi-framework/target/debug/build/mm2_main-4b89662e1a88534f/build-script-build` (exit status: 101)
+  --- stderr
+  thread 'main' panicked at 'called `Result::unwrap()` on an `Err` value: Custom { kind: Other, error: "protoc failed: swap_v2.proto:17:12: Explicit 'optional' labels are disallowed in the Proto3 syntax.
+```
+you may need to install correct protocol buffers compiler.
+On linux ubuntu 18 don't install it like 'apt-get install protobuf-compiler' it would install a version like 3.0.0 which won't compile kdf
+Instead use releases from this page: https://github.com/protocolbuffers/protobuf/releases/tag/v30.2. Download and unzip it to ~/.local/bin and check this dir is in the PATH.
 
