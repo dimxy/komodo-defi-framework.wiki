@@ -231,11 +231,11 @@ Instead use releases from this page: https://github.com/protocolbuffers/protobuf
 ### How KDF zcoin sync loop works and is respawned
 This is extra comments to the explanation in the source code to light_wallet_db_sync_loop: https://github.com/KomodoPlatform/komodo-defi-framework/blob/c800ea03f12dab33d2dc04a1d858ee6da111203f/mm2src/coins/z_coin/z_rpc.rs#L871.<br>
 How block scanning is stopped:
-In fact, the loop in light_wallet_db_sync_loop() just stops scanning blocks because the SaplingSyncLoopHandle::main_sync_state_finished var is set to true when max height is reached. So the loop continues to work but skips block scanning.<br>
-That is, when `let sync_guard = self.wait_for_gen_tx_blockchain_sync().await?;` is called in the gen_tx() the light_wallet_db_sync_loop continues to work but without block scanning.<br>
+In fact, the loop in light_wallet_db_sync_loop() just stops scanning blocks because the SaplingSyncLoopHandle::main_sync_state_finished var is set to `true` when max height is reached. So the loop continues to work but skips block scanning.<br>
+That is, when `let sync_guard = self.wait_for_gen_tx_blockchain_sync().await?;` is called in the gen_tx(), the light_wallet_db_sync_loop will continue to work but already without block scanning.<br>
 How light_wallet_db_sync_loop is aborted and respawned:
 When sync_guard is dropped, `SaplingSyncRespawnGuard::drop` is executed and a new spawn_abortable with light_wallet_db_sync_loop is called. This returns a abort_handle var, which is replaced in the SaplingSyncRespawnGuard::abort_handle member var (which is of the `Arc<Mutex<AbortOnDropHandle>>` type), so its previous value is dropped and AbortOnDropHandle::drop is called, calling abort for the running light_wallet_db_sync_loop future.<br>
-So technically light_wallet_db_sync_loop is aborted and respawned in same moment in the SaplingSyncRespawnGuard::drop but light_wallet_db_sync_loop will never resume block scanning until respawned (?)
+So technically light_wallet_db_sync_loop is aborted and respawned in same moment in the SaplingSyncRespawnGuard::drop but light_wallet_db_sync_loop will never resume block scanning until respawned (?). Hmm, looks like main_sync_state_finished never reset to false, on the next sync loop spawn it will be true again, o-o-oh!
 
 
 
