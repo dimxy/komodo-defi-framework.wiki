@@ -237,6 +237,11 @@ How light_wallet_db_sync_loop is aborted and respawned:<br>
 When sync_guard is dropped, `SaplingSyncRespawnGuard::drop` is executed and a new spawn_abortable with light_wallet_db_sync_loop is called. This returns a abort_handle var, which is replaced in the SaplingSyncRespawnGuard::abort_handle member var (which is of the `Arc<Mutex<AbortOnDropHandle>>` type), so its previous value is dropped and AbortOnDropHandle::drop is called, calling abort for the running light_wallet_db_sync_loop future.<br>
 So technically light_wallet_db_sync_loop is aborted and respawned in same moment in the SaplingSyncRespawnGuard::drop. Also block scanning is continuing to work until the fn is aborted.
 
+### How MarketMakerIt test executable logging works
 
+When MarketMakerIt is created its stdin and stdout redirected to log_path, initialised as mm2.log in tmp directory (see start_with_envs fn).
+See also into_mm_arc fn: it creates ctx of MmCtx with MmCtx::log var, for which we could log with log_tag!() macro.
+
+ 
 
 
