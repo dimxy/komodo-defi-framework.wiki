@@ -239,8 +239,8 @@ So technically light_wallet_db_sync_loop is aborted and respawned in same moment
 
 ### How MarketMakerIt test executable logging works
 
-When MarketMakerIt is created its stdin and stdout redirected to log_path, initialised as mm2.log in tmp directory (see start_with_envs fn).
-See also into_mm_arc fn: it creates ctx of MmCtx with MmCtx::log var, for which we could log with log_tag!() macro.
+When MarketMakerIt is created its stdin and stdout redirected to MarketMakerIt::log_path, initialised as the path to mm2.log in a tmp directory (see start_with_envs fn).<br>
+See also into_mm_arc fn: it creates ctx of MmCtx with MmCtx::log var, for which we could do logging with the log_tag!() macro - apparently it is also sent into MarketMakerIt::log_path.
 
  
 
