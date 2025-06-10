@@ -106,8 +106,8 @@ Fixed by enabling feature 'validate' (which turns on optional dependency 'indexm
 
 ### How to enable logging in MM2 cargo tests
 add env_logger init with `common::log::UnifiedLoggerBuilder::default().init();`<br>
-Note with env_logger created, this will allow to print to console the messages from log::info! log::debug! macro from the known rust log crate. To enable them you need also RUST_LOG set and this ignores the --nocapture test param.<br>
-There is also MM2 own logger log!() macro which prints messages to console, if --nocapture is set (also ignores RUST_LOG).
+Note with env_logger created, this will allow to print to console the messages from log::info! log::debug! macro from the known rust `log`  crate. To enable messages you need also the RUST_LOG set and this ignores the --nocapture test param.<br>
+There is also MM2 own logger common::log::log!() macro which prints messages to console if --nocapture is set (and ignores RUST_LOG env).
 
 
 ### Info how to run zcoin native tests
