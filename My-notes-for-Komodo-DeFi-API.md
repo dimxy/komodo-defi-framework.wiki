@@ -105,7 +105,10 @@ Fixed by enabling feature 'validate' (which turns on optional dependency 'indexm
 `wasmparser = { version = "0.212", features = ['validate'] }`
 
 ### How to enable logging in MM2 cargo tests
-add env_logger init with `common::log::UnifiedLoggerBuilder::default().init();`
+add env_logger init with `common::log::UnifiedLoggerBuilder::default().init();`<br>
+Note with env_logger created, this will allow to print to console the messages from log::info! log::debug! macro from the known rust log crate. To enable them you need also RUST_LOG set and this ignores the --nocapture test param.<br>
+There is also MM2 own logger log!() macro which prints messages to console, if --nocapture is set (also ignores RUST_LOG).
+
 
 ### Info how to run zcoin native tests
 Added notes in this [file](https://github.com/KomodoPlatform/komodo-defi-framework/pull/2112/commits/8711131fd95fe6d5b1649cf5297472e3395f7b53)
