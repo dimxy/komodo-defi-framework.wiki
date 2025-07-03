@@ -15,9 +15,9 @@ poetry shell  # start poetry shell. Run make build_unix from this shell only
 ```
 
 **Install lib dependencies:**<br>
-See https://github.com/trezor/trezor-firmware/blob/main/docs/core/build/emulator.md
-Note: looks like it should be done inside `poetry shell`
-Note: it takes long time on mac
+See https://github.com/trezor/trezor-firmware/blob/main/docs/core/build/emulator.md<br>
+Note: looks like it should be done inside `poetry shell`<br>
+Note: it takes long time on mac<br>
 
 **Run poetry:**
 ```
