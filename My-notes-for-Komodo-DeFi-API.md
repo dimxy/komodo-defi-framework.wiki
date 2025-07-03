@@ -1,6 +1,17 @@
 
 ### Building Trezor emulator hints
-How to build and user Trezor emulator (Note that I tried only legacy emulator "One" version):
+
+Poetry installation (on Mac)
+Use venv (do not install poetry globally):
+```
+mkdir py_venv
+source ./py_env/bin/activate
+python3 -m pip install poetry
+poetry init # create default pyproject.toml
+poetry shell  # start poetry shell
+```
+
+**How to build and user Trezor legacy emulator "Model One" version:**<br>
 * Install Poetry and always work from Poetry shell to build emulator (start with `poetry shell`)
 * cmd to build legacy emulator on MacOs: `make build_unix` in the `trezor-firmware/legacy` dir
 * the executable is `trezor-firmware/legacy/firmware/trezor.elf` (no params)
@@ -16,7 +27,7 @@ How to build and user Trezor emulator (Note that I tried only legacy emulator "O
 BTW there is trezor-user-env project which provides a web interface to start all emulators version. It requires Xquartz lib installed.
 But trezor-user-env is basically not needed, you can run emulator without it just from cmd line.<br><br>
 
-Yet another concise instruction to build and use Trezor Emulator:<br>
+**Instruction to build and use Trezor Emulator for Safe:**<br>
 [https://github.com/MetaMask/metamask-extension/blob/develop/docs/trezor-emulator.md](https://github.com/MetaMask/metamask-extension/blob/develop/docs/trezor-emulator.md)
 
 ### How to dump privkey from bitcoin for tests
