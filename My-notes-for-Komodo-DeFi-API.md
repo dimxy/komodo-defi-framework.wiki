@@ -14,7 +14,19 @@ poetry install # installs deps
 poetry shell  # start poetry shell. Run make build_unix from this shell only
 ```
 
-**How to build and user Trezor legacy emulator "Model One" version:**<br>
+**Install lib dependencies:**<br>
+See https://github.com/trezor/trezor-firmware/blob/main/docs/core/build/emulator.md
+Note: looks like it should be done inside `poetry shell`
+Note: it takes long time on mac
+
+**Run poetry:**
+```
+# Go to the trezor-firmware dir
+poetry install # installs py deps
+poetry shell  # start poetry shell. Run make build_unix from this shell only
+```
+
+**Build and use Trezor legacy emulator "Model One" version:**<br>
 * Install Poetry and always work from Poetry shell to build emulator (start with `poetry shell` in the trezor-firmware dir. It creates .venv dir)
 * cmd to build legacy emulator on MacOs: `make build_unix` in the `trezor-firmware/legacy` dir
 * the executable is `trezor-firmware/legacy/firmware/trezor.elf` (no params)
