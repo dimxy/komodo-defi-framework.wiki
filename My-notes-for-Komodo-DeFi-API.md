@@ -4,10 +4,12 @@
 Poetry installation (on Mac)
 Use venv (do not install poetry globally):
 ```
-# I used trezor-firmware dir for venv
-source ./bin/activate
+# Got to trezor-firmware dir and create venv
+# mkdir .venv
+# python3 -m venv .venv
+# source ./bin/activate
 python3 -m pip install poetry
-poetry init # create default pyproject.toml
+# poetry init # should exist after install
 poetry shell  # start poetry shell
 ```
 
