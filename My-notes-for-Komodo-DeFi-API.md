@@ -8,13 +8,13 @@ Use venv (do not install poetry globally):
 # mkdir .venv
 # python3 -m venv .venv
 # source ./bin/activate
-python3 -m pip install poetry
+# python3 -m pip install poetry
 # poetry init # should exist after install
 poetry shell  # start poetry shell
 ```
 
 **How to build and user Trezor legacy emulator "Model One" version:**<br>
-* Install Poetry and always work from Poetry shell to build emulator (start with `poetry shell`)
+* Install Poetry and always work from Poetry shell to build emulator (start with `poetry shell` in the trezor-firmware dir. It creates .venv dir)
 * cmd to build legacy emulator on MacOs: `make build_unix` in the `trezor-firmware/legacy` dir
 * the executable is `trezor-firmware/legacy/firmware/trezor.elf` (no params)
 * Note that Emulator requires window GUI (can't run on VPC). Update: you can set env SDL_VIDEODRIVER=dummy and run it nointeractive
