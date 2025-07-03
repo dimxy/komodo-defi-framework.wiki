@@ -1,16 +1,17 @@
 
 ### Building Trezor emulator hints
 
-Poetry installation (on Mac)
-Use venv (do not install poetry globally):
+**Clone repo and init submodules:**<br>
+git clone https://github.com/trezor/trezor-firmware.git
+git submodule update --init
+
+**Poetry installation:**<br>
+
 ```
-# Got to trezor-firmware dir and create venv
-# mkdir .venv
-# python3 -m venv .venv
-# source ./bin/activate
-# python3 -m pip install poetry
-# poetry init # should exist after install
-poetry shell  # start poetry shell
+# Go to the trezor-firmware dir
+sudo pip3 install poetry
+poetry install # installs deps
+poetry shell  # start poetry shell. Run make build_unix from this shell only
 ```
 
 **How to build and user Trezor legacy emulator "Model One" version:**<br>
