@@ -2,8 +2,10 @@
 ### Building Trezor emulator hints
 
 **Clone repo and init submodules:**<br>
+```
 git clone https://github.com/trezor/trezor-firmware.git
 git submodule update --init
+```
 
 **Poetry installation:**<br>
 
