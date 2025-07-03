@@ -6,6 +6,12 @@
 git clone --recurse-submodules https://github.com/trezor/trezor-firmware.git
 ```
 
+**Install Protobuf:**<br>
+
+Install protobuf exactly the same version which is in poetry.lock. In my case it was this version https://github.com/protocolbuffers/protobuf/releases/download/v3.19.4/protoc-3.19.4-osx-x86_64.zip
+I installed it into ~/.local (legacy emulator did not build w/o proper version
+
+
 **Poetry installation:**<br>
 
 ```
@@ -45,6 +51,10 @@ But trezor-user-env is basically not needed, you can run emulator without it jus
 
 **Instruction to build and use Trezor Emulator for Safe and T models:**<br>
 [https://github.com/MetaMask/metamask-extension/blob/develop/docs/trezor-emulator.md](https://github.com/MetaMask/metamask-extension/blob/develop/docs/trezor-emulator.md)
+
+**Build trezord bridge**<br>
+I lost the old trezord bridge and it's not supported anymore.<br>
+Build the new version from this repo: https://github.com/trezor/trezord-go
 
 ### How to dump privkey from bitcoin for tests
 Note dumpprivkey is supported only for legacy wallets:<br>
