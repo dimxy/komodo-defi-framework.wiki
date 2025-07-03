@@ -3,8 +3,7 @@
 
 **Clone repo and init submodules:**<br>
 ```
-git clone https://github.com/trezor/trezor-firmware.git
-git submodule update --init
+git clone --recurse-submodules https://github.com/trezor/trezor-firmware.git
 ```
 
 **Poetry installation:**<br>
