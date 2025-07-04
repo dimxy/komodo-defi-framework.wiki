@@ -22,8 +22,8 @@ poetry shell  # start poetry shell. Run make build_unix from this shell only
 ```
 
 **Install lib dependencies:**<br>
-See https://github.com/trezor/trezor-firmware/blob/main/docs/core/build/emulator.md<br>
-Note: docs says it should be done inside `poetry shell` but probably this is superfluous<br>
+See https://github.com/trezor/trezor-firmware/blob/main/docs/core/build/emulator.md for the instructions.<br>
+Note: docs says it should be done inside `poetry shell` but probably this is superfluous.<br>
 Note: the needed latest scond lib could not install on my old Monterrey MacOs as its dependency openssl@3 (v3.5.x) did not install (due to openssl installation `test_cmp_http` failure and I could not fix this despite instructions how to edit the formula), so I had to upgrade MacOs.
 
 **Run poetry:**
