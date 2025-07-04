@@ -8,7 +8,7 @@ git clone --recurse-submodules https://github.com/trezor/trezor-firmware.git
 
 **Install Protobuf:**<br>
 
-Install protobuf exactly the same version which is in poetry.lock. (the legacy emulator did not build w/o matched protoc version.) In my case it was this version: https://github.com/protocolbuffers/protobuf/releases/download/v3.19.4/protoc-3.19.4-osx-x86_64.zip.<br>
+Install protobuf exactly the same version which is in poetry.lock. (The legacy emulator did not build w/o the matched protoc version.) In my case it was this version: https://github.com/protocolbuffers/protobuf/releases/download/v3.19.4/protoc-3.19.4-osx-x86_64.zip.<br>
 I installed it into ~/.local and added the `$HOME/.local/bin` to the PATH
 
 
