@@ -146,6 +146,9 @@ add env_logger init with `common::log::UnifiedLoggerBuilder::default().init();`<
 Note with env_logger created, this will allow to print to console the messages from log::info! log::debug! macro from the known rust `log`  crate. To enable messages you need also the RUST_LOG set and this ignores the --nocapture test param.<br>
 There is also MM2 own logger common::log::log!() macro which prints messages to console if --nocapture is set (and ignores RUST_LOG env).
 
+### Enable logging in docker tests
+To enable logs for info!() debug!() calls in docker test functions add `common::log::UnifiedLoggerBuilder::default().init();` in the docker_tests_runner
+
 
 ### Info how to run zcoin native tests
 Added notes in this [file](https://github.com/KomodoPlatform/komodo-defi-framework/pull/2112/commits/8711131fd95fe6d5b1649cf5297472e3395f7b53)
