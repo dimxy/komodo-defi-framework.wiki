@@ -183,7 +183,7 @@ zip -r kdf_wasm.zip # (better to omit .gitgnore package.json though)
 ```
 copy kdf_wasm.zip to komodefi-wasm-rpc installation:
 ```
-cp ~/repo/atomicDEX-API/mm2src/mm2_bin_lib/wasm_build/deps/pkg/kdf_wasm3.zip .
+cp ~/repo/atomicDEX-API/mm2src/mm2_bin_lib/wasm_build/deps/pkg/kdf_wasm.zip .
 ```
 update kdf files in komodefi-wasm-rpc:
 ```
