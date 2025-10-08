@@ -288,5 +288,11 @@ When MarketMakerIt is created its stdin and stdout redirected to MarketMakerIt::
 See also into_mm_arc fn: it creates ctx of MmCtx with MmCtx::log var, for which we could do logging with the log_tag!() macro - apparently it is also sent into MarketMakerIt::log_path.
 
  
-
+### KDF abortable system destroyed if ctx dropped
+This may happen in tests: ctx may be dropped while test is running. Example code:
+```
+let res = coin.withdraw_for_tests(ctx, ..).await // ctx is moved and dropped
+```
+In such a case the abortable_system is dropped and after that, abortable futures cannot be executed. This may lead to errors like that:
+`GenTxError(Internal(\"wait_for_spendable_balance task was cancelled\"))")`. To prevent this ensure that ctx exists till the end of the test.
 
