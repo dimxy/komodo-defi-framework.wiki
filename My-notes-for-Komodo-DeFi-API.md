@@ -282,6 +282,23 @@ How light_wallet_db_sync_loop is aborted and respawned:<br>
 When sync_guard is dropped, `SaplingSyncRespawnGuard::drop` is executed and a new spawn_abortable with light_wallet_db_sync_loop is called. This returns a abort_handle var, which is replaced in the SaplingSyncRespawnGuard::abort_handle member var (which is of the `Arc<Mutex<AbortOnDropHandle>>` type), so its previous value is dropped and AbortOnDropHandle::drop is called, calling abort for the running light_wallet_db_sync_loop future.<br>
 So technically light_wallet_db_sync_loop is aborted and respawned in same moment in the SaplingSyncRespawnGuard::drop. Also block scanning is continuing to work until the fn is aborted.
 
+### How zcoin light_wallet_db_sync_loop scans blocks and fills wallet db (wasm case)
+The block processing in light_wallet_db_sync_loop may run long time when zcoin is activated (sync for two days may take 30 min). The problem is that after zcoin is activated and wallet db is filled with z-transactions, on the second login to the wallet zcoin activation again takes too long.
+Here how this works:
+* On zcoin activation GUI passed the timestamp since which scanning should be done. If no timestamp passed init_light_client sets 1 day as default.
+* init_light_client fn calculates sync_height from the timestamp.
+* init_light_client determines continue_from_prev_sync is true
+* if continue_from_prev_sync is false the wallet db is rewinded to sync_height (actually TICKER_HEIGHT_INDEX table is cleared and set to sync_height). Looks like this clearing may take a few minutes.
+
+Then light_wallet_db_sync_loop starts and runs several phases:
+First, update_blocks_cache fn updates block cache from the 'max_in_wallet' var (which is the extrema max from TICKER_HEIGHT_INDEX table). This is pretty quick (few seconds for 2 day sync depth)
+Then scan_validate_and_update_blocks fn starts:
+* calls process_blocks_with_mode with BlockProcessingMode::Validate, again since the extrema max height (not a long run for 2-day depth)
+* starts a loop with process_blocks_with_mode with BlockProcessingMode::Scan (for iteration of 1000 blocks) until max_in_wallet >= current_block. This process is the longest apparently because of scanning each block and trying to decrypt z-transactions (this along may take 30 min and more. However on Saturday I saw it managed to finish in 5-7 min)
+
+
+
+
 ### How MarketMakerIt test executable logging works
 
 When MarketMakerIt is created its stdin and stdout redirected to MarketMakerIt::log_path, initialised as the path to mm2.log in a tmp directory (see start_with_envs fn).<br>
